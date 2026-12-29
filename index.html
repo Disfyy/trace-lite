@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>TRACE Lite · Анализ транзакций</title>
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <aside class="rail">
+    <a class="brand" href="./" aria-label="TRACE Lite, главная"><span class="brand-mark" aria-hidden="true">⌁</span>TRACE <span>Lite</span></a>
+    <nav aria-label="Разделы">
+      <button type="button" data-tab="data"><span aria-hidden="true">▤</span>Данные</button>
+      <button type="button" data-tab="risks" aria-current="page"><span aria-hidden="true">◈</span>Риски <span id="rail-high" class="rail-count" hidden></span></button>
+      <button type="button" data-tab="graph"><span aria-hidden="true">⌘</span>Граф</button>
+    </nav>
+    <div class="rail-foot">
+      <p>Учебный прототип</p>
+      <span>Оценка помогает выбрать операции для ручной проверки. Решение принимает аналитик.</span>
+    </div>
+  </aside>
+  <main id="main">
+    <header class="topbar">
+      <div class="source"><span id="source-dot" class="source-dot"></span><span id="source-label">Загрузка демо</span></div>
+      <div class="actions">
+        <button id="demo" type="button" class="button quiet">Открыть демо</button>
+        <button id="upload" type="button" class="button primary"><span aria-hidden="true">↑</span> Загрузить CSV</button>
+        <input id="file" type="file" accept=".csv,text/csv" hidden>
+      </div>
+    </header>
+    <div id="notice" role="status" hidden></div>
+    <section class="intro" aria-labelledby="title">
+      <div><h1 id="title">Операции для проверки</h1><p id="subtitle">Оценки риска, причины и связи между счетами</p></div>
+      <button id="export" type="button" class="button outline" disabled><span aria-hidden="true">↓</span> Выгрузить results.csv</button>
+    </section>
+    <section class="summary" id="summary" aria-label="Сводка по файлу" hidden></section>
+    <div id="view"></div>
+    <footer class="page-foot">Учебные данные · Оценка используется для ручной проверки</footer>
+  </main>
+</body>
+</html>
